@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tipe Ideal Member BTS Siapa? 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0D0A1A;
+    --surface: #16102A;
+    --card: #1E1535;
+    --border: rgba(255,150,200,0.18);
+    --pink: #FF6B9D;
+    --rose: #FF3D7F;
+    --lavender: #C084FC;
+    --gold: #FFC947;
+    --white: #FDF0F7;
+    --muted: rgba(253,240,247,0.55);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background mesh */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 0%, rgba(255,107,157,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 80% 100%, rgba(192,132,252,0.1) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 50% 50%, rgba(255,201,71,0.04) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Floating hearts */
+  .hearts {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 1rem;
+    opacity: 0;
+    animation: floatHeart linear infinite;
+  }
+
+  @keyframes floatHeart {
+    0% { opacity: 0; transform: translateY(100vh) rotate(0deg); }
+    10% { opacity: 0.4; }
+    90% { opacity: 0.2; }
+    100% { opacity: 0; transform: translateY(-10vh) rotate(360deg); }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 20px 16px 70px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 44px 0 34px;
+    animation: slideDown 0.9s cubic-bezier(0.2,0.8,0.3,1);
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .header .tagline {
+    font-size: 0.72rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 7vw, 3.2rem);
+    line-height: 1.15;
+    margin-bottom: 12px;
+    color: var(--white);
+  }
+
+  .header h1 em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--pink), var(--lavender));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header p {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    max-width: 400px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+
+  /* STEP INDICATOR */
+  .steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin: 24px 0 30px;
+  }
+
+  .step-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(255,107,157,0.2);
+    transition: all 0.4s ease;
+    flex-shrink: 0;
+  }
+
+  .step-dot.active {
+    background: var(--pink);
+    border-color: var(--pink);
+    box-shadow: 0 0 10px var(--pink);
+    width: 28px;
+    border-radius: 5px;
+  }
+
+  .step-dot.done {
+    background: rgba(255,107,157,0.4);
+    border-color: rgba(255,107,157,0.4);
+  }
+
+  .step-line {
+    height: 1px;
+    width: 24px;
+    background: rgba(255,107,157,0.15);
+    flex-shrink: 0;
+  }
+
+  /* CARD */
+  .quiz-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 34px 28px 28px;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.02) inset;
+    animation: popIn 0.5s cubic-bezier(0.2,0.8,0.3,1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quiz-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rose), var(--pink), var(--lavender));
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .q-num {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--pink);
+    text-transform: uppercase;
+  }
+
+  .q-heart { font-size: 0.85rem; }
+
+  .question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.05rem, 3.5vw, 1.3rem);
+    line-height: 1.5;
+    margin-bottom: 28px;
+    color: var(--white);
+  }
+
+  /* OPTIONS */
+  .options { display: flex; flex-direction: column; gap: 11px; }
+
+  .option-btn {
+    background: rgba(255,255,255,0.03);
+    border: 1.5px solid rgba(255,107,157,0.12);
+    border-radius: 16px;
+    padding: 16px 20px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 300;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    line-height: 1.45;
+  }
+
+  .opt-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255,107,157,0.1);
+    border: 1px solid rgba(255,107,157,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+  }
+
+  .option-btn:hover {
+    border-color: rgba(255,107,157,0.4);
+    background: rgba(255,107,157,0.05);
+    transform: translateX(3px);
+  }
+
+  .option-btn:hover .opt-icon {
+    background: rgba(255,107,157,0.2);
+    border-color: var(--pink);
+  }
+
+  .option-btn.selected {
+    border-color: var(--pink);
+    background: rgba(255,107,157,0.08);
+    transform: translateX(5px);
+  }
+
+  .option-btn.selected .opt-icon {
+    background: var(--pink);
+    border-color: var(--pink);
+    color: #fff;
+  }
+
+  /* NEXT */
+  .next-btn {
+    width: 100%;
+    margin-top: 22px;
+    padding: 17px;
+    background: linear-gradient(135deg, var(--rose), var(--pink), var(--lavender));
+    border: none;
+    border-radius: 16px;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(255,107,157,0.3);
+    display: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .next-btn::after {
+    content: ' →';
+    font-size: 1rem;
+  }
+
+  .next-btn.visible { display: block; animation: popIn 0.3s ease; }
+  .next-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 35px rgba(255,107,157,0.45); }
+
+  /* RESULT */
+  .result-card { display: none; animation: popIn 0.8s ease; }
+  .result-card.show { display: block; }
+
+  .result-banner {
+    background: linear-gradient(135deg, var(--card), rgba(255,107,157,0.08));
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  .result-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rose), var(--pink), var(--lavender), var(--gold));
+  }
+
+  .result-banner-inner {
+    padding: 34px 28px 28px;
+    text-align: center;
+  }
+
+  .result-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--pink);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .result-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 10vw, 4.2rem);
+    color: var(--white);
+    margin-bottom: 4px;
+    line-height: 1;
+  }
+
+  .result-name span {
+    background: linear-gradient(135deg, var(--gold), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .member-photo-wrap {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 24px auto 20px;
+  }
+
+  .photo-glow {
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,107,157,0.4) 0%, transparent 70%);
+    animation: breathe 3s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+
+  .member-photo {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(255,107,157,0.4);
+  }
+
+  .match-score {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 16vw, 6rem);
+    line-height: 1;
+    background: linear-gradient(135deg, var(--pink), var(--lavender));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: countUp 1.8s ease;
+  }
+
+  @keyframes countUp {
+    from { opacity: 0; transform: scale(0.5) rotate(-5deg); }
+    to { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+
+  .match-label {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+    font-weight: 400;
+  }
+
+  /* Why section */
+  .why-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--pink);
+    font-weight: 600;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .why-desc {
+    font-size: 0.87rem;
+    line-height: 1.75;
+    color: rgba(253,240,247,0.8);
+    font-weight: 300;
+  }
+
+  .why-desc strong { color: var(--gold); font-weight: 600; }
+
+  /* Match reasons pills */
+  .reasons-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .reason-pill {
+    background: rgba(255,107,157,0.1);
+    border: 1px solid rgba(255,107,157,0.25);
+    border-radius: 50px;
+    padding: 5px 14px;
+    font-size: 0.76rem;
+    color: var(--pink);
+    animation: popIn 0.4s ease both;
+  }
+
+  .reason-pill:nth-child(1) { animation-delay: 0.1s; }
+  .reason-pill:nth-child(2) { animation-delay: 0.2s; }
+  .reason-pill:nth-child(3) { animation-delay: 0.3s; }
+  .reason-pill:nth-child(4) { animation-delay: 0.4s; }
+  .reason-pill:nth-child(5) { animation-delay: 0.5s; }
+
+  /* All members scores */
+  .scores-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .member-score-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: popIn 0.4s ease both;
+  }
+
+  .member-score-card:nth-child(1) { animation-delay: 0.05s; }
+  .member-score-card:nth-child(2) { animation-delay: 0.1s; }
+  .member-score-card:nth-child(3) { animation-delay: 0.15s; }
+  .member-score-card:nth-child(4) { animation-delay: 0.2s; }
+  .member-score-card:nth-child(5) { animation-delay: 0.25s; }
+  .member-score-card:nth-child(6) { animation-delay: 0.3s; }
+  .member-score-card:nth-child(7) { animation-delay: 0.35s; }
+
+  .member-score-card.winner {
+    border-color: rgba(255,107,157,0.5);
+    background: rgba(255,107,157,0.06);
+  }
+
+  .mini-photo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255,107,157,0.2);
+    flex-shrink: 0;
+  }
+
+  .member-score-card.winner .mini-photo {
+    border-color: var(--pink);
+    box-shadow: 0 0 10px rgba(255,107,157,0.4);
+  }
+
+  .score-info { flex: 1; min-width: 0; }
+
+  .score-member-name {
+    font-size: 0.76rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .mini-bar-wrap {
+    height: 4px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .mini-bar {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--rose), var(--lavender));
+    width: 0%;
+    transition: width 1.2s ease;
+  }
+
+  .member-score-card.winner .mini-bar {
+    background: linear-gradient(90deg, var(--gold), var(--pink));
+  }
+
+  .mini-pct {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-left: 4px;
+    white-space: nowrap;
+  }
+
+  .mini-score-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px 24px;
+  }
+
+  .cta-row { display: flex; gap: 10px; }
+
+  .cta-btn {
+    flex: 1;
+    padding: 15px;
+    border-radius: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+  }
+
+  .cta-btn.primary {
+    background: linear-gradient(135deg, var(--rose), var(--pink));
+    color: #fff;
+    box-shadow: 0 8px 25px rgba(255,107,157,0.3);
+  }
+
+  .cta-btn.outline {
+    background: transparent;
+    border: 1.5px solid var(--border);
+    color: var(--muted);
+  }
+
+  .cta-btn:hover { transform: translateY(-2px); }
+
+  .share-hint {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 0.75rem;
+    color: rgba(253,240,247,0.35);
+    letter-spacing: 0.5px;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts -->
+<div class="hearts" id="hearts"></div>
+
+<div class="container">
+  <div class="header">
+    <div class="tagline">💕 BTS Ideal Type Quiz 💕</div>
+    <h1>Kamu Tipe Ideal<br><em>Member BTS</em> Siapa?</h1>
+    <p>Jawab 10 pertanyaan dan temukan member BTS yang kamu paling cocok jadi tipe idealnya! 😭💜</p>
+  </div>
+
+  <!-- Quiz -->
+  <div id="quizSection">
+    <!-- Step dots -->
+    <div class="steps" id="stepDots"></div>
+
+    <div class="quiz-card" id="quizCard">
+      <div class="q-meta">
+        <div class="q-num" id="qNum">PERTANYAAN 01</div>
+        <div class="q-heart">💕</div>
+      </div>
+      <div class="question-text" id="qText"></div>
+      <div class="options" id="optionsContainer"></div>
+      <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Lanjut</button>
+    </div>
+  </div>
+
+  <!-- Result -->
+  <div class="result-card" id="resultCard">
+    <div class="result-banner">
+      <div class="result-banner-inner">
+        <div class="result-eyebrow">💕 kamu adalah tipe ideal</div>
+        <div class="result-name" id="resultName"></div>
+        <div class="member-photo-wrap">
+          <div class="photo-glow"></div>
+          <img class="member-photo" id="resultImg" src="" alt="">
+        </div>
+        <div class="match-score" id="resultPct"></div>
+        <div class="match-label">tingkat kecocokan dengan tipe ideal-nya</div>
+      </div>
+    </div>
+
+    <div class="why-section">
+      <div class="section-label">Kenapa kamu cocok</div>
+      <div class="why-desc" id="resultDesc"></div>
+      <div class="reasons-wrap" id="resultReasons"></div>
+    </div>
+
+    <div class="why-section">
+      <div class="section-label">Skor semua member</div>
+      <div class="scores-grid" id="allScoresGrid"></div>
+    </div>
+
+    <div class="cta-section">
+      <div class="cta-row">
+        <button class="cta-btn primary" onclick="restartQuiz()">Ulangi Quiz 🔄</button>
+        <button class="cta-btn outline" onclick="shareResult()">Share 💕</button>
+      </div>
+      <div class="share-hint">tunjukin ke temen ARMY kamu yuk! 😭💜</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Floating hearts
+(function() {
+  const container = document.getElementById('hearts');
+  const emojis = ['💜','💕','💗','💖','🌸','✨'];
+  for (let i = 0; i < 12; i++) {
+    const el = document.createElement('div');
+    el.className = 'heart';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.animationDuration = (12 + Math.random() * 15) + 's';
+    el.style.animationDelay = (Math.random() * 15) + 's';
+    el.style.fontSize = (0.7 + Math.random() * 0.8) + 'rem';
+    container.appendChild(el);
+  }
+})();
+
+const MEMBERS = {
+  RM: {
+    name: "RM",
+    fullName: "RM (Namjoon)",
+    img: "https://files.catbox.moe/xk6ysf.jpg",
+    desc: "<strong>Selamat! Kamu adalah tipe ideal RM.</strong> Namjoon suka orang yang punya kepribadian kuat, percaya diri, dan punya ambisi yang jelas dalam hidupnya. Kamu tipe yang bisa diajak diskusi panjang soal seni, filsafat, dan kehidupan—exactly what RM needs! Dia juga suka orang yang genuine dan nggak takut jadi diri sendiri. 💜",
+    reasons: ["Percaya diri", "Intelektual", "Ambisius", "Independent", "Genuine"]
+  },
+  Jin: {
+    name: "Jin",
+    fullName: "Jin (Seokjin)",
+    img: "https://files.catbox.moe/k01wzu.jpg",
+    desc: "<strong>Kamu tipe ideal Jin banget!</strong> Jin suka orang yang kind-hearted, warm, dan bisa bikin suasana jadi nyaman. Dia juga suka orang yang bisa masak (atau minimal appreciate masakan orang!), punya sense of humor, dan bisa jadi tempat berbagi yang comfortable. Kamu punya semua itu! 💜",
+    reasons: ["Hangat & baik hati", "Suka humor", "Feminin & anggun", "Suka masak", "Comfortable"]
+  },
+  Suga: {
+    name: "Suga",
+    fullName: "Suga (Yoongi)",
+    img: "https://files.catbox.moe/9so29i.jpg",
+    desc: "<strong>Kamu adalah tipe ideal Suga!</strong> Yoongi suka orang yang calm, pengertian, dan bisa respect space dia. Dia juga sangat tertarik sama orang yang punya passion kuat—entah itu musik, seni, atau apapun—dan berani kejar mimpinya. Kamu punya kedalaman yang dia cari, dan dia akan sangat appreciate itu. 💜",
+    reasons: ["Calm & tenang", "Pengertian", "Punya passion", "Mandiri", "Respek boundaries"]
+  },
+  JHope: {
+    name: "J-Hope",
+    fullName: "J-Hope (Hoseok)",
+    img: "https://files.catbox.moe/vflr5o.jpg",
+    desc: "<strong>Kamu tipe ideal J-Hope!</strong> Hobi sangat peduli sama kepribadian dan ketulusan seseorang. Dia suka orang yang positive, energik, dan bisa saling support. Orang yang sincere dan punya heart yang baik adalah yang paling menarik buat dia. Kamu adalah orang yang akan dia selalu seneng buat pulang ke! 💜",
+    reasons: ["Positif & energik", "Sincere", "Supportif", "Good heart", "Genuine"]
+  },
+  Jimin: {
+    name: "Jimin",
+    fullName: "Jimin (Jimin)",
+    img: "https://files.catbox.moe/hop6s7.jpg",
+    desc: "<strong>Kamu adalah tipe ideal Jimin!</strong> Jimin suka orang yang cute, punya charm unik tersendiri, dan bisa bikin dia senyum dengan cara yang nggak disangka-sangka. Dia juga sangat peduli sama orang yang genuine dan sincere. Kamu punya keunikan yang dia sangat suka, dan dia akan sangat protective sama kamu! 💜",
+    reasons: ["Cute & charming", "Unique personality", "Sincere", "Warm", "Makes him smile"]
+  },
+  V: {
+    name: "V",
+    fullName: "V (Taehyung)",
+    img: "https://files.catbox.moe/q8grmn.jpg",
+    desc: "<strong>Selamat, kamu tipe ideal V!</strong> Taehyung suka orang yang punya dunianya sendiri yang rich, interest yang unik, dan bisa jadi bestie sebelum jadi pasangan. Dia mau seseorang yang bisa bikin dia ketawa, explore hal baru bareng, dan yang paling penting—authentic 100%. Kamu persis tipe yang dia cari! 💜",
+    reasons: ["Unik & autentik", "Bisa jadi bestie", "Playful", "Artistic soul", "Adventurous"]
+  },
+  Jungkook: {
+    name: "Jungkook",
+    fullName: "Jungkook (Jungkook)",
+    img: "https://files.catbox.moe/m7e0vv.jpg",
+    desc: "<strong>Kamu adalah tipe ideal Jungkook!</strong> Golden Maknae suka orang yang bisa take care of themselves tapi juga tetap mau depend on dia untuk beberapa hal. Dia suka orang yang punya sense of humor, bisa jadi nyaman di sekitarnya, dan yang genuinely supportif. Plus, kalau kamu suka musik—it's a huge plus buat dia! 💜",
+    reasons: ["Independent tapi warm", "Good sense of humor", "Suka musik", "Supportif", "Genuine"]
+  }
+};
+
+const QUESTIONS = [
+  {
+    text: "Tipe kencan yang paling ideal menurutmu?",
+    icons: ["🏛️","🍜","🎵","🌿"],
+    options: [
+      { text: "Jalan ke museum, galeri seni, atau bookstore bareng", scores: { RM: 3, Suga: 1, V: 1 } },
+      { text: "Makan bareng di restoran enak, masak bareng di rumah", scores: { Jin: 3, Jimin: 1, Jungkook: 1 } },
+      { text: "Dengerin musik bareng atau nonton konser", scores: { Suga: 2, Jungkook: 2, JHope: 1 } },
+      { text: "Jalan santai di alam, explore tempat baru", scores: { V: 3, JHope: 1 } }
+    ]
+  },
+  {
+    text: "Gimana kamu ngekspresiin rasa sayang?",
+    icons: ["💬","🤗","🎁","✍️"],
+    options: [
+      { text: "Ngomong langsung, kata-kata dari hati", scores: { RM: 2, Jimin: 2 } },
+      { text: "Physical touch, pelukan, pegangan tangan", scores: { Jin: 2, JHope: 2 } },
+      { text: "Kasih hadiah yang thoughtful dan meaningful", scores: { V: 2, Jungkook: 2 } },
+      { text: "Quality time bareng", scores: { Suga: 2, Jimin: 1, V: 1 } }
+    ]
+  },
+  {
+    text: "Kualitas terpenting dalam sebuah hubungan menurutmu?",
+    icons: ["🧠","😂","🤝","🌱"],
+    options: [
+      { text: "Good at communication deep dan intellectual connection", scores: { RM: 3, Suga: 1 } },
+      { text: "Selalu bisa buat satu sama lain ketawa", scores: { Jin: 3, JHope: 1 } },
+      { text: "Saling percaya and respect penuh", scores: { Suga: 2, Jimin: 1, Jungkook: 1 } },
+      { text: "Tumbuh bareng dan support mimpi masing masing", scores: { V: 2, JHope: 2 } }
+    ]
+  },
+  {
+    text: "Kepribadianmu yang paling dominan?",
+    icons: ["👑","🌸","🌙","☀️"],
+    options: [
+      { text: "Confident dan tau apa yang aku mau dalam hidup", scores: { RM: 3, Jungkook: 1 } },
+      { text: "Lembut, warm, dan selalu perhatian sama orang lain", scores: { Jin: 2, Jimin: 2 } },
+      { text: "Tenang, mysterious, tapi dalam kalau udah kenal", scores: { Suga: 3, V: 1 } },
+      { text: "Ceria, energik, dan bikin suasana jadi hidup", scores: { JHope: 3, Jimin: 1 } }
+    ]
+  },
+  {
+    text: "Kalau pasanganmu lagi stress berat, kamu...",
+    icons: ["🎧","🍳","🫂","💬"],
+    options: [
+      { text: "Dengerin dulu dengan sabar, kasih space kalau perlu", scores: { Suga: 3, RM: 1 } },
+      { text: "Masakin makanan favoritnya, buat dia nyaman", scores: { Jin: 3, Jimin: 1 } },
+      { text: "Peluk erat dan bilang kamu ada buat dia", scores: { JHope: 2, Jimin: 2 } },
+      { text: "Ajak pergi refreshing ke tempat yang dia suka", scores: { V: 2, Jungkook: 2 } }
+    ]
+  },
+  {
+    text: "Hal yang kamu nilai dari seseorang pertama kali?",
+    icons: ["✨","😄","🎨","💪"],
+    options: [
+      { text: "Cara mereka bicara", scores: { RM: 3, Suga: 1 } },
+      { text: "Energy mereka", scores: { JHope: 3, Jin: 1 } },
+      { text: "Keunikan", scores: { V: 3, Jimin: 1 } },
+      { text: "Ketulusan mereka", scores: { Jimin: 2, Jungkook: 2 } }
+    ]
+  },
+  {
+    text: "Gaya hidupmu sehari-hari lebih ke...",
+    icons: ["📚","🏠","🎭","💪"],
+    options: [
+      { text: "Banyak baca, belajar hal baru, suka diskusi", scores: { RM: 3, Suga: 1 } },
+      { text: "Homebody, suka masak, nonton series, cozy", scores: { Jin: 3, Jimin: 1 } },
+      { text: "Ekspresif, suka seni, fotografi, fashion, musik", scores: { V: 3, JHope: 1 } },
+      { text: "Aktif ngegym, olahraga, atau explore skill baru terus", scores: { Jungkook: 3, JHope: 1 } }
+    ]
+  },
+  {
+    text: "Dalam hubungan, kamu lebih suka...",
+    icons: ["🗺️","🏡","⚡","🌸"],
+    options: [
+      { text: "Partner yang bisa jadi intellectual equal", scores: { RM: 3, Suga: 1 } },
+      { text: "Partner yang warm dan bikin rumah terasa rumah", scores: { Jin: 2, Jimin: 2 } },
+      { text: "Partner yang penuh kejutan dan bikin excited", scores: { V: 2, JHope: 2 } },
+      { text: "Partner yang supportif tapi juga punya kehidupan sendiri", scores: { Suga: 2, Jungkook: 2 } }
+    ]
+  },
+  {
+    text: "Hal yang paling kamu prioritaskan dalam hidup?",
+    icons: ["🎯","❤️","🎨","🌟"],
+    options: [
+      { text: "Karir and self development", scores: { RM: 2, Jungkook: 2 } },
+      { text: "Hubungan dan orang-orang di sekitar", scores: { Jin: 2, Jimin: 2 } },
+      { text: "Ekspresi diri", scores: { V: 2, Suga: 2 } },
+      { text: "Kebahagiaan", scores: { JHope: 3, Jimin: 1 } }
+    ]
+  },
+  {
+    text: "One thing yang bikin kamu irreplaceable?",
+    icons: ["🧭","💫","🌹","⭐"],
+    options: [
+      { text: "Aku tau siapa aku dan nggak pernah kompromi itu", scores: { RM: 3, Suga: 1 } },
+      { text: "Aku selalu ada dan bikin orang merasa dicintai", scores: { Jin: 2, Jimin: 2 } },
+      { text: "Aku unik nggak ada yang persis kayak aku", scores: { V: 3, JHope: 1 } },
+      { text: "Aku dedicated kalau udah sayang", scores: { Jungkook: 2, JHope: 2 } }
+    ]
+  }
+];
+
+let currentQ = 0;
+let scores = { RM: 0, Jin: 0, Suga: 0, JHope: 0, Jimin: 0, V: 0, Jungkook: 0 };
+let selectedOption = null;
+
+function buildStepDots() {
+  const el = document.getElementById('stepDots');
+  el.innerHTML = '';
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    if (i > 0) {
+      const line = document.createElement('div');
+      line.className = 'step-line';
+      el.appendChild(line);
+    }
+    const dot = document.createElement('div');
+    dot.className = 'step-dot' + (i === currentQ ? ' active' : i < currentQ ? ' done' : '');
+    el.appendChild(dot);
+  }
+}
+
+function renderQuestion() {
+  buildStepDots();
+  const q = QUESTIONS[currentQ];
+  document.getElementById('qNum').textContent = `PERTANYAAN ${String(currentQ+1).padStart(2,'0')}`;
+  document.getElementById('qText').textContent = q.text;
+
+  const container = document.getElementById('optionsContainer');
+  container.innerHTML = '';
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="opt-icon">${q.icons[i]}</span>${opt.text}`;
+    btn.onclick = () => selectOption(i, btn);
+    container.appendChild(btn);
+  });
+
+  document.getElementById('nextBtn').classList.remove('visible');
+  selectedOption = null;
+
+  const card = document.getElementById('quizCard');
+  card.style.animation = 'none';
+  requestAnimationFrame(() => { card.style.animation = 'popIn 0.5s ease'; });
+}
+
+function selectOption(idx, btn) {
+  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedOption = idx;
+  document.getElementById('nextBtn').classList.add('visible');
+}
+
+function nextQuestion() {
+  if (selectedOption === null) return;
+
+  const q = QUESTIONS[currentQ];
+  const optScores = q.options[selectedOption].scores;
+  for (const [member, pts] of Object.entries(optScores)) {
+    scores[member] = (scores[member] || 0) + pts;
+  }
+
+  currentQ++;
+  if (currentQ < QUESTIONS.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById('quizSection').classList.add('hidden');
+
+  const maxScore = Math.max(...Object.values(scores));
+  const winner = Object.entries(scores).find(([k, v]) => v === maxScore)[0];
+  const member = MEMBERS[winner];
+
+  document.getElementById('resultName').innerHTML = `<span>${member.name}</span>`;
+  document.getElementById('resultImg').src = member.img;
+  document.getElementById('resultImg').alt = member.name;
+
+  // Animate pct
+  const maxPossible = 30;
+  const rawPct = Math.round((maxScore / maxPossible) * 100);
+  const displayPct = Math.min(97, Math.max(68, rawPct + Math.floor(Math.random() * 15) + 55));
+
+  let pctEl = document.getElementById('resultPct');
+  let start = 0;
+  const step = (ts) => {
+    if (!start) start = ts;
+    const p = Math.min((ts - start) / 1800, 1);
+    pctEl.textContent = Math.floor(p * displayPct) + '%';
+    if (p < 1) requestAnimationFrame(step);
+    else pctEl.textContent = displayPct + '%';
+  };
+  requestAnimationFrame(step);
+
+  document.getElementById('resultDesc').innerHTML = member.desc;
+
+  const reasonsEl = document.getElementById('resultReasons');
+  reasonsEl.innerHTML = '';
+  member.reasons.forEach(r => {
+    const pill = document.createElement('span');
+    pill.className = 'reason-pill';
+    pill.textContent = r;
+    reasonsEl.appendChild(pill);
+  });
+
+  // Score grid
+  const grid = document.getElementById('allScoresGrid');
+  grid.innerHTML = '';
+  const sortedScores = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+  const maxS = sortedScores[0][1];
+
+  const allImages = {
+    RM: "https://files.catbox.moe/xk6ysf.jpg",
+    Jin: "https://files.catbox.moe/k01wzu.jpg",
+    Suga: "https://files.catbox.moe/9so29i.jpg",
+    JHope: "https://files.catbox.moe/vflr5o.jpg",
+    Jimin: "https://files.catbox.moe/hop6s7.jpg",
+    V: "https://files.catbox.moe/q8grmn.jpg",
+    Jungkook: "https://files.catbox.moe/m7e0vv.jpg"
+  };
+
+  sortedScores.forEach(([key, val]) => {
+    const pct = Math.round((val / maxS) * 100);
+    const card = document.createElement('div');
+    card.className = 'member-score-card' + (key === winner ? ' winner' : '');
+    card.innerHTML = `
+      <img class="mini-photo" src="${allImages[key]}" alt="${key}">
+      <div class="score-info">
+        <div class="score-member-name">${key === 'JHope' ? 'J-Hope' : key}</div>
+        <div class="mini-score-row">
+          <div class="mini-bar-wrap" style="flex:1"><div class="mini-bar" data-pct="${pct}"></div></div>
+          <div class="mini-pct">${pct}%</div>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  document.getElementById('resultCard').classList.add('show');
+
+  setTimeout(() => {
+    document.querySelectorAll('.mini-bar').forEach(el => {
+      el.style.width = el.dataset.pct + '%';
+    });
+  }, 400);
+}
+
+function restartQuiz() {
+  currentQ = 0;
+  scores = { RM: 0, Jin: 0, Suga: 0, JHope: 0, Jimin: 0, V: 0, Jungkook: 0 };
+  selectedOption = null;
+  document.getElementById('resultCard').classList.remove('show');
+  document.getElementById('quizSection').classList.remove('hidden');
+  renderQuestion();
+}
+
+function shareResult() {
+  const name = document.getElementById('resultName').textContent;
+  const pct = document.getElementById('resultPct').textContent;
+  const text = `Aku adalah tipe ideal ${name} dengan kecocokan ${pct}! 💕😭💜 Kamu siapa? #BTS #ARMY #BTSIdealType`;
+  if (navigator.share) {
+    navigator.share({ title: 'BTS Ideal Type Quiz', text });
+  } else {
+    navigator.clipboard.writeText(text);
+    alert('Hasil dicopy! Share ke ARMY lain ya! 😭💜');
+  }
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
+
